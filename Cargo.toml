@@ -1,0 +1,25 @@
+# On its own: the rt_sonic library next to it does not know about it.
+[workspace]
+
+[package]
+name = "visuals"
+version = "0.1.0"
+edition = "2024"
+description = "Physarum visuals that follow the music, for a projector"
+license-file = "../LICENSE"
+publish = false
+
+[dependencies]
+bytemuck = { version = "1.25.2", features = ["derive"] }
+pollster = "1.0.3"
+rt_sonic = { path = ".." }
+wgpu = "31.0.1"
+winit = "0.30.13"
+
+[profile.release]
+lto = true
+codegen-units = 1
+
+# Like rt_sonic's: unoptimized, the analysis is slower than real time.
+[profile.dev]
+opt-level = 3
