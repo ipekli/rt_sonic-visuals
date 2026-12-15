@@ -1716,6 +1716,8 @@ checksum = "19b30a45b0cd0bcca8037f3d0dc3421eaf95327a17cad11964fb8179b4fc4832"
 [[package]]
 name = "rt_sonic"
 version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7117177dd01fbea0fe664509d6bfd60c99a93e4e7cf24b5772e645fceee8f088"
 dependencies = [
  "circular-buffer",
  "cpal",

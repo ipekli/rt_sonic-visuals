@@ -1,1 +1,4 @@
 /target
+.DS_Store
+# macOS AppleDouble files, from the share mounted from the Mac
+._*
