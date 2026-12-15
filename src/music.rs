@@ -33,7 +33,7 @@ impl Reading {
         *self = Self {
             bpm: data.bpm,
             phase: data.phase,
-            beats: data.onset_count,
+            beats: data.beat_count,
             flux: self.flux.max(data.spectral_flux),
             dropouts: data.dropouts,
         };
@@ -54,7 +54,7 @@ impl Listener {
         thread::spawn(move || {
             loop {
                 match tempos.recv_timeout(POLL_INTERVAL) {
-                    Ok(bpm) => analysis.set_approximate_bpm_value(bpm),
+                    Ok(bpm) => analysis.set_bpm(bpm),
                     Err(RecvTimeoutError::Timeout) => {}
                     Err(RecvTimeoutError::Disconnected) => return,
                 }
@@ -215,12 +215,12 @@ mod tests {
     #[test]
     fn a_reading_keeps_the_highest_flux() {
         let mut reading = Reading::default();
-        for (spectral_flux, onset_count) in [(1.0, 3), (9.0, 4), (2.0, 4)] {
-            reading.add(&Data {
-                spectral_flux,
-                onset_count,
-                ..Data::default()
-            });
+        for (spectral_flux, beat_count) in [(1.0, 3), (9.0, 4), (2.0, 4)] {
+            // `Data` is non exhaustive: no struct literal outside rt_sonic
+            let mut data = Data::default();
+            data.spectral_flux = spectral_flux;
+            data.beat_count = beat_count;
+            reading.add(&data);
         }
         assert_eq!((reading.flux, reading.beats), (9.0, 4));
     }

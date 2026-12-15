@@ -5,13 +5,11 @@ like a slime mould ([Jones 2010](https://uwe-repository.worktribe.com/output/980
 [explained by Etienne Jacob](https://bleuje.com/physarum-explanation/)). They follow the tempo,
 phase, beat count and spectral flux of `rt_sonic`, which is used as it is.
 
-It uses `rt_sonic` from the folder above, so clone it into a checkout of
-[rt_sonic](https://github.com/MF-Room/rt_sonic) as `visuals/`:
+It uses [rt_sonic](https://crates.io/crates/rt_sonic) from crates.io:
 
 ```sh
-cd rt_sonic
-git clone git@github.com:ipekli/rt_sonic-visuals.git visuals
-cd visuals
+git clone git@github.com:ipekli/rt_sonic-visuals.git
+cd rt_sonic-visuals
 ```
 
 ```sh
@@ -37,7 +35,8 @@ shows the tempo, the sound level, the scene and the frame rate.
 | Esc | quit |
 
 On macOS, the terminal needs access to the microphone (System Settings, Privacy & Security), for any
-audio input.
+audio input. On Linux, building needs the ALSA headers and pkg-config (`libasound2-dev` and
+`pkg-config` on Debian and Ubuntu).
 
 ## What follows what
 
